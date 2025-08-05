@@ -44,7 +44,7 @@ for i, page in enumerate(pages):
             chunk.metadata["section"] = section
             docs.append(chunk)
 
-embeddings = OpenAoIEmbeddings(model="text-embedding-3-small")
+embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 db = FAISS.from_documents(docs, embeddings)
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
 
